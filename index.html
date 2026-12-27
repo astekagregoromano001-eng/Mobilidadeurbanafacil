@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
@@ -57,3 +57,342 @@
     }
     .brand-mark {
       display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--ink);
+      color: var(--yellow);
+      font-size: 1.3rem;
+    }
+    .nav { display: flex; align-items: center; gap: 28px; }
+    .nav a {
+      text-decoration: none;
+      font-size: .9rem;
+      font-weight: 700;
+    }
+    .nav a:hover, .nav a:focus-visible { text-decoration: underline; text-underline-offset: 5px; }
+    .nav .nav-cta {
+      padding: 11px 16px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--white);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(60px, 9vw, 108px) 0;
+      background:
+        radial-gradient(ellipse at 85% 5%, rgb(248 201 40 / 22%), transparent 36%),
+        linear-gradient(135deg, #fff 10%, #f5f7f2 100%);
+    }
+    .hero::after {
+      position: absolute;
+      right: -70px;
+      bottom: -210px;
+      width: 440px;
+      height: 440px;
+      border: 1px solid rgb(23 107 67 / 10%);
+      border-radius: 50%;
+      content: "";
+      pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 720px; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 18px;
+      color: var(--green);
+      font-size: .78rem;
+      font-weight: 850;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { width: 22px; height: 2px; background: currentColor; content: ""; }
+    h1, h2, h3, p { margin-top: 0; }
+    .hero h1 {
+      max-width: 680px;
+      margin-bottom: 18px;
+      font-size: clamp(2.6rem, 6.3vw, 5rem);
+      line-height: .99;
+      letter-spacing: -.065em;
+    }
+    .hero h1 span { color: var(--green); }
+    .hero-copy { max-width: 520px; margin-bottom: 28px; color: var(--muted); font-size: 1.08rem; line-height: 1.65; }
+    .hero-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 20px;
+      border-radius: 999px;
+      background: var(--green);
+      color: var(--white);
+      font-weight: 800;
+      text-decoration: none;
+      transition: background .2s, transform .2s;
+    }
+    .hero-link:hover { transform: translateY(-2px); background: var(--green-dark); }
+    .hero-link:focus-visible, .btn:focus-visible, a:focus-visible { outline: 3px solid #0b73c9; outline-offset: 3px; }
+
+    .benefits { padding: 22px 0; background: var(--white); border-block: 1px solid var(--line); }
+    .benefit-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .benefit-list li { display: flex; align-items: center; justify-content: center; gap: 10px; color: #46524b; font-size: .9rem; font-weight: 700; }
+    .benefit-icon { color: var(--green); font-size: 1.15rem; }
+
+    .products { padding: 76px 0 72px; }
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+    .section-heading h2 { margin-bottom: 8px; font-size: clamp(2rem, 4vw, 2.8rem); letter-spacing: -.055em; }
+    .section-heading p { margin-bottom: 0; color: var(--muted); }
+    .offer-pill {
+      flex: 0 0 auto;
+      padding: 9px 13px;
+      border: 1px solid #f2dfa0;
+      border-radius: 999px;
+      background: #fff8dc;
+      color: #715900;
+      font-size: .8rem;
+      font-weight: 800;
+    }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--white);
+      box-shadow: var(--shadow);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 20px 42px rgb(24 33 29 / 12%); }
+    .product-image { position: relative; overflow: hidden; background: #e8ece7; }
+    .product-image img { width: 100%; height: 220px; object-fit: cover; transition: transform .35s; }
+    .card:hover .product-image img { transform: scale(1.035); }
+    .tag {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: var(--yellow);
+      color: var(--ink);
+      font-size: .72rem;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+    .card-body { padding: 21px; }
+    .card h3 { margin-bottom: 8px; font-size: 1.3rem; letter-spacing: -.03em; }
+    .card-description { min-height: 44px; margin-bottom: 18px; color: var(--muted); font-size: .9rem; line-height: 1.55; }
+    .price { margin: 0; color: var(--green); font-size: 2rem; font-weight: 900; letter-spacing: -.055em; }
+    .installments { margin: 3px 0 17px; color: var(--muted); font-size: .82rem; }
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: var(--green);
+      color: var(--white);
+      font-size: .94rem;
+      font-weight: 850;
+      text-decoration: none;
+      transition: background .2s;
+    }
+    .btn:hover { background: var(--green-dark); }
+
+    .trust { padding: 0 0 76px; }
+    .trust-panel {
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      gap: clamp(28px, 6vw, 72px);
+      padding: clamp(28px, 5vw, 52px);
+      border-radius: 24px;
+      background: #eaf2eb;
+    }
+    .trust-panel h2 { margin-bottom: 12px; font-size: clamp(1.8rem, 4vw, 2.5rem); letter-spacing: -.055em; }
+    .trust-intro { margin: 0; color: var(--muted); line-height: 1.65; }
+    .trust-list { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
+    .trust-list li { display: flex; align-items: flex-start; gap: 12px; color: #35433a; line-height: 1.55; }
+    .check {
+      display: grid;
+      flex: 0 0 25px;
+      width: 25px;
+      height: 25px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--green);
+      color: var(--white);
+      font-size: .8rem;
+      font-weight: 900;
+    }
+    footer { padding: 32px 0; background: var(--ink); color: #d8e0db; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .footer-brand { color: var(--white); font-weight: 900; letter-spacing: -.025em; }
+    .footer-details { margin: 5px 0 0; color: #aebbb3; font-size: .82rem; line-height: 1.6; }
+    .footer-note { margin: 0; color: #aebbb3; font-size: .78rem; }
+
+    @media (max-width: 800px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .trust-panel { grid-template-columns: 1fr; gap: 24px; }
+    }
+    @media (max-width: 600px) {
+      .wrap { width: min(100% - 28px, 440px); }
+      .announcement { font-size: .74rem; }
+      .header-inner { min-height: 66px; }
+      .brand { font-size: .98rem; }
+      .nav { gap: 12px; }
+      .nav a:not(.nav-cta) { display: none; }
+      .nav .nav-cta { padding: 10px 13px; font-size: .82rem; }
+      .hero { padding: 68px 0 72px; }
+      .hero-copy { font-size: 1rem; }
+      .benefit-list { grid-template-columns: 1fr; gap: 12px; }
+      .benefit-list li { justify-content: flex-start; }
+      .products { padding: 58px 0; }
+      .section-heading { align-items: flex-start; flex-direction: column; gap: 14px; }
+      .grid { grid-template-columns: 1fr; gap: 16px; }
+      .product-image img { height: 235px; }
+      .card-description { min-height: auto; }
+      .trust { padding-bottom: 58px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; gap: 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement">Ofertas da semana · Confira as condições de pagamento</div>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#inicio" aria-label="E-Bike Brasil - início">
+        <span class="brand-mark" aria-hidden="true">⚡</span>
+        <span>E-BIKE BRASIL</span>
+      </a>
+      <nav class="nav" aria-label="Navegação principal">
+        <a href="#modelos">Modelos</a>
+        <a href="#informacoes">Como funciona</a>
+        <a class="nav-cta" href="#modelos">Ver bicicletas <span aria-hidden="true">→</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-content">
+        <p class="eyebrow">Sua cidade, no seu ritmo</p>
+        <h1 id="hero-title">Mais caminho.<br><span>Menos esforço.</span></h1>
+        <p class="hero-copy">Descubra a liberdade de pedalar com assistência elétrica. Encontre a bike ideal para sua rotina e vá mais longe todos os dias.</p>
+        <a class="hero-link" href="#modelos">Encontre sua e-bike <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <section class="benefits" aria-label="Vantagens de comprar na E-Bike Brasil">
+      <ul class="wrap benefit-list">
+        <li><span class="benefit-icon" aria-hidden="true">✓</span> Garantia de fábrica</li>
+        <li><span class="benefit-icon" aria-hidden="true">▣</span> Pagamento pelo checkout oficial</li>
+        <li><span class="benefit-icon" aria-hidden="true">↗</span> Frete calculado na compra</li>
+      </ul>
+    </section>
+
+    <section class="products wrap" id="modelos" aria-labelledby="products-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Escolha a sua</p>
+          <h2 id="products-title">Bikes em destaque</h2>
+          <p>Uma opção para cada caminho e estilo de vida.</p>
+        </div>
+        <span class="offer-pill">⚡ Ofertas da semana</span>
+      </div>
+
+      <div class="grid">
+        <article class="card">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1571068316344-75bc76f77890?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Bicicleta urbana para trajetos do dia a dia" loading="lazy">
+            <span class="tag">Urbana</span>
+          </div>
+          <div class="card-body">
+            <h3>Urbana 350W</h3>
+            <p class="card-description">Autonomia de até 40 km · Bateria removível</p>
+            <p class="price">R$ 2.999</p>
+            <p class="installments">ou 12x no cartão</p>
+            <!-- Substitua o link abaixo pelo checkout real deste produto. -->
+            <a class="btn" href="COLE_AQUI_LINK_MERCADO_PAGO">Comprar agora <span aria-hidden="true">&nbsp;→</span></a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Bicicleta compacta para passeios e deslocamentos urbanos" loading="lazy">
+            <span class="tag">Dobrável</span>
+          </div>
+          <div class="card-body">
+            <h3>Dobrável 500W</h3>
+            <p class="card-description">Autonomia de até 50 km · Ideal para a cidade</p>
+            <p class="price">R$ 3.799</p>
+            <p class="installments">ou 12x no cartão</p>
+            <!-- Substitua o link abaixo pelo checkout real deste produto. -->
+            <a class="btn" href="COLE_AQUI_LINK_MERCADO_PAGO">Comprar agora <span aria-hidden="true">&nbsp;→</span></a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1507035895480-2b3156c31fc8?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Bicicleta com pneus largos para diferentes tipos de terreno" loading="lazy">
+            <span class="tag">Fat tire</span>
+          </div>
+          <div class="card-body">
+            <h3>Fat Tire 750W</h3>
+            <p class="card-description">Autonomia de até 60 km · Pneus largos</p>
+            <p class="price">R$ 5.499</p>
+            <p class="installments">ou 12x no cartão</p>
+            <!-- Substitua o link abaixo pelo checkout real deste produto. -->
+            <a class="btn" href="COLE_AQUI_LINK_MERCADO_PAGO">Comprar agora <span aria-hidden="true">&nbsp;→</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="trust wrap" id="informacoes" aria-labelledby="trust-title">
+      <div class="trust-panel">
+        <div>
+          <p class="eyebrow">Compra sem complicação</p>
+          <h2 id="trust-title">Pedale tranquilo desde o primeiro dia.</h2>
+          <p class="trust-intro">Todas as informações para você comprar com mais clareza e segurança.</p>
+        </div>
+        <ul class="trust-list">
+          <li><span class="check" aria-hidden="true">✓</span><span>Pagamento seguro via Pix ou cartão no checkout oficial do Mercado Pago.</span></li>
+          <li><span class="check" aria-hidden="true">✓</span><span>Garantia informada: 12 meses no motor e 6 meses na bateria.</span></li>
+          <li><span class="check" aria-hidden="true">✓</span><span>Prazo e valor do frete calculados antes de concluir a compra.</span></li>
+          <li><span class="check" aria-hidden="true">✓</span><span>Atendimento pelo WhatsApp comercial em horário comercial.</span></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div>
+        <div class="footer-brand">E-Bike Brasil</div>
+        <!-- Preencha os dados legais e de contato antes de publicar. -->
+        <p class="footer-details">CNPJ: [informe o CNPJ da loja]<br>Endereço: [informe o endereço e a cidade]</p>
+      </div>
+      <p class="footer-note">© 2026 E-Bike Brasil. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+</body>
+</html>
